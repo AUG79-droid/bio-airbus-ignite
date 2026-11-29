@@ -35,7 +35,7 @@ function BioLabApp() {
     setScreen(1);
   };
   const resume=()=>{setLanding(false);if(currentScreen===0)setScreen(1);};
-  if(landing||(!demo&&currentScreen===0))return <div className="min-h-screen bg-background"><WelcomeScreen onNext={startTrack} onResume={currentScreen>0||teams.length>0?resume:undefined}/><BioLabGuide stageOverride={0}/></div>;
+  if(landing||(!demo&&currentScreen===0))return <div className="min-h-screen bg-background"><div className="max-w-6xl mx-auto p-4"><nav aria-label="Idioma / Language" className="flex flex-wrap items-center gap-3 mb-4"><span className="font-semibold">Español · ES</span><a href="https://aug79-droid.github.io/bio-airbus-ignite-en/?hubLang=en" lang="en" className="underline font-semibold">English · EN</a></nav></div><WelcomeScreen onNext={startTrack} onResume={currentScreen>0||teams.length>0?resume:undefined}/><BioLabGuide stageOverride={0}/></div>;
 
   const screens = [
     <WelcomeScreen onNext={demo?nextScreen:startTrack} />,
